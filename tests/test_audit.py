@@ -1,8 +1,10 @@
 """The audit should handle missing data and report the deduplication accurately."""
 from pathlib import Path
 
+
 import pandas as pd
 import pytest
+
 
 from src.audit import render_markdown, summarize_dataset
 from src.data import CATEGORICAL_COLUMNS
@@ -16,6 +18,7 @@ def test_audit_counts_original_unique_and_classes(tmp_path: Path):
     csv = tmp_path / "data.csv"
     pd.DataFrame([positive, positive.copy(), negative]).to_csv(csv, index=False)
 
+    
     audit = summarize_dataset(csv)
     assert audit["original_rows"] == 3
     assert audit["unique_rows"] == 2
