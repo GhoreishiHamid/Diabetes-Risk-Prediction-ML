@@ -6,7 +6,6 @@ import re
 
 import pandas as pd
 
-
 DATASET_COLUMNS = [
     "age", "gender", "polyuria", "polydipsia", "sudden_weight_loss",
     "weakness", "polyphagia", "genital_thrush", "visual_blurring", "itching",
@@ -22,7 +21,6 @@ def normalize_column(name: str) -> str:
     """Normalize UCI CSV headers to stable snake_case names."""
     name = str(name).strip().lower()
     return re.sub(r"[^a-z0-9]+", "_", name).strip("_")
-
 
 def load_data(csv_path: str | Path) -> tuple[pd.DataFrame, pd.Series]:
     """Load UCI dataset, validate schema, and return predictors + binary label."""
